@@ -79,6 +79,7 @@
                     name="name"
                     class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
                     placeholder="Digite o seu nome"
+                    required
                 >
             </div>
 
@@ -90,6 +91,7 @@
                     name="age"
                     class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
                     placeholder="Ex: 25"
+                    required
                 >
             </div>
 
@@ -101,6 +103,7 @@
                     name="contact"
                     class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
                     placeholder="Telefone ou email"
+                    required
                 >
             </div>
 
@@ -112,6 +115,7 @@
                     name="province"
                     class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
                     placeholder="Ex: Luanda"
+                    required
                 >
             </div>
 
@@ -122,6 +126,7 @@
                     type="date" 
                     name="birthDate"
                     class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    required
                 >
             </div>
 
@@ -135,5 +140,34 @@
 
         </form>
     </div>
+      @if(session('success'))
+      <script>
+      document.addEventListener('DOMContentLoaded', function () {
+          Toastify({
+              text: "✅ {{ session('success') }}",
+              duration: 3000,
+              gravity: "top",
+              position: "right",
+              close: true,
+              style: { background: "#16a34a" }
+          }).showToast();
+      });
+      </script>
+      @endif
+
+      @if(session('error'))
+      <script>
+      document.addEventListener('DOMContentLoaded', function () {
+          Toastify({
+              text: "❌ {{ session('error') }}",
+              duration: 3000,
+              gravity: "top",
+              position: "right",
+              close: true,
+              style: { background: "#dc2626" }
+          }).showToast();
+      });
+      </script>
+      @endif
     </body>
 </html>
